@@ -370,7 +370,6 @@ public class Piggyback : BaseUnityPlugin
             __instance.useSecondaryIsPressed = false;
             __instance.spectateLeftWasPressed = false;
             __instance.spectateRightWasPressed = false;
-            __instance.selectBackpackWasPressed = false;
             __instance.scrollBackwardWasPressed = false;
             __instance.scrollForwardWasPressed = false;
             __instance.scrollBackwardIsPressed = false;
