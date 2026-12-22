@@ -97,42 +97,50 @@ public class Piggyback : BaseUnityPlugin
 
     private void SetupConfig()
     {
+        bool chinese = Application.systemLanguage == SystemLanguage.ChineseSimplified;
         s_enablePiggybackSetting = Config.Bind("General", "EnablePiggyback", true,
+            chinese ? "关闭后无法背起清醒的队友。允许被背、背包交换和手柄放下键仍然生效。" :
             "If false, you won't be able to piggyback others.\n" +
             "The AllowPiggybackByOthers, SwapBackpack, and GamepadDropKeybind settings will still take effect, " +
             "but you won't be able to carry players that are not passed out.");
         s_allowPiggybackByOthersSetting = Config.Bind("General", "AllowPiggybackByOthers", true,
+            chinese ? "关闭后，其他人尝试背起清醒的你时会立即将你放下。" :
             "If false, you'll be immediately dropped whenever a player attempts to carry you " +
             "while you're not passed out. Use this if you want to fully prevent players from picking you up.");
         s_spectateViewSetting = Config.Bind("General", "SpectateView", true,
+            chinese ? "被背时切换到背你的队友视角。关闭则保留第一人称视角。" :
             "If true, the camera will switch to the spectate view while being carried.\n" +
             "If false, the camera will remain in the first-person view while being carried.\n" +
             "Note that you'll only be able to spectate the player carrying you.");
         s_holdToCarrySetting = Config.Bind("General", "HoldToCarryTime", 1.5f,
             new ConfigDescription(
+                chinese ? "背起队友需要按住交互键的秒数。设为 0 或队友昏迷时可立即背起。" :
                 "The time in seconds you need to hold the interact button to start carrying another player.\n" +
                 "If 0, you will start carrying the player immediately upon pressing the interact button.\n" +
                 "If the player is passed out, you will start carrying them immediately even if this is set to a " +
                 "value greater than 0.", new AcceptableValueRange<float>(0.0f, 5.0f)
             ));
         s_swapBackpackSetting = Config.Bind("General", "SwapBackpack", true,
+            chinese ? "背起没有背包的队友时，将自己的背包暂交给对方，放下时归还。关闭或对方已有背包时需先卸下自己的背包。" :
             "If true, if you have a backpack and start carrying another player who does not " +
             "have a backpack, the player you're carrying will automatically equip your backpack.\n" +
             "The backpack will be returned to you when you drop the player.\n" +
             "If false or if the player you want to carry already has a backpack, you must manually drop your " +
             "backpack before you can carry that player.");
         s_accurateWeightSetting = Config.Bind("General", "AccurateWeight", false,
+            chinese ? "计算被背队友的物品重量和气球减重。关闭时按原版规则忽略其物品重量。" :
             "If true, the full weight of the player you're carrying, including the items they are " +
             "carrying, will be added to your own weight.\nThis will also consider the weight reduction provided by " +
             "any balloons that the carried player may have.\nIf false, it won't add the weight of the items they are " +
             "carrying (vanilla behaviour).");
         s_gamepadDropKeyBindingSetting = Config.Bind("Controls", "GamepadDropKeybind",
             "LeftShoulder+RightShoulder",
+            (chinese ? "手柄放下队友的按键，用 + 连接同时按下的组合键。键盘默认按数字 4。手柄可用值：None, " :
             "The key binding to drop the player you're carrying. " +
             "This only applies to Gamepad, the binding on keyboard should be the Number 4 key by default.\n" +
             "You can combine multiple keys by separating them with a plus (+) sign. This would require you to press " +
             "all the given keys at the same time to drop the player.\n" +
-            "Acceptable Gamepad Keys:\nNone, " + string.Join(", ", GamepadKeysToControlPath.Keys));
+            "Acceptable Gamepad Keys:\nNone, ") + string.Join(", ", GamepadKeysToControlPath.Keys));
 
         s_gamepadDropKeyBindingSetting.SettingChanged += (_, _) => SetupGamepadDropAction();
         SetupGamepadDropAction();
