@@ -356,6 +356,10 @@ public class Piggyback : BaseUnityPlugin
             ___character.data.isCarried = false;
         }
 
+        // PEAK 3.2 removed this flag. Older clients still need it cleared while carried.
+        private static readonly FieldInfo LegacyBackpackPressed =
+            typeof(CharacterInput).GetField("selectBackpackWasPressed", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
         [HarmonyPatch(typeof(CharacterInput), "Sample")]
         [HarmonyPostfix]
         private static void CharacterInputSamplePostfix(CharacterInput __instance)
@@ -378,7 +382,7 @@ public class Piggyback : BaseUnityPlugin
             __instance.useSecondaryIsPressed = false;
             __instance.spectateLeftWasPressed = false;
             __instance.spectateRightWasPressed = false;
-            __instance.selectBackpackWasPressed = false;
+            LegacyBackpackPressed?.SetValue(__instance, false);
             __instance.scrollBackwardWasPressed = false;
             __instance.scrollForwardWasPressed = false;
             __instance.scrollBackwardIsPressed = false;
